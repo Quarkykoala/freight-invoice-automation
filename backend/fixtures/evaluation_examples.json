@@ -1,0 +1,104 @@
+[
+  {
+    "name": "Commercial Invoice - Full Extraction",
+    "input_text": "COMMERCIAL INVOICE\nInvoice No.: INV-2026-0042\nInvoice Date: May 15, 2026\nCurrency: USD\nTotal Value: $15,750.00\n\nExporter: Shanghai Widgets Co., Ltd, No. 88 Huayuan Road, Shanghai 200120, China\nBuyer: Pacific Imports LLC, 1200 Harbor Boulevard, Long Beach, CA 90802\nConsignee: Pacific Imports LLC, 1200 Harbor Boulevard, Long Beach, CA 90802\n\nB/L No.: MAEU20260515001\nContainer No.: MSKU7654321\nVessel: MAERSK SELETAR / 624E\nPOL: CNSHA, POD: USLAX\nETD: May 20, 2026, ETA: June 10, 2026\nIncoterm: CIF Los Angeles\nCountry of Origin: China\n\nLine Items:\n1. Precision Ball Bearings 6205-2RS, HS 8482.10.50, Qty: 500 PCS, $12.50/ea, $6,250.00\n2. Hex Bolts M10x50 Grade 8.8, HS 7318.15.20, Qty: 2000 PCS, $4.75/ea, $9,500.00\nTotal: $15,750.00",
+    "expected_output": {
+      "invoice_number": "INV-2026-0042",
+      "invoice_date": "2026-05-15",
+      "invoice_currency": "USD",
+      "invoice_total_value": 15750.0,
+      "bl_number": "MAEU20260515001",
+      "container_number": "MSKU7654321",
+      "vessel_name": "MAERSK SELETAR",
+      "voyage_number": "624E",
+      "port_of_loading": "CNSHA",
+      "port_of_discharge": "USLAX",
+      "eta": "2026-06-10",
+      "etd": "2026-05-20",
+      "incoterm": "CIF",
+      "country_of_origin": "CN",
+      "supplier_name": "Shanghai Widgets Co., Ltd",
+      "importer_name": "Pacific Imports LLC",
+      "consignee_name": "Pacific Imports LLC",
+      "document_type": "commercial_invoice",
+      "line_items": [
+        {
+          "line_number": 1,
+          "description": "Precision Ball Bearings 6205-2RS",
+          "hs_code": "8482.10.50",
+          "quantity": 500,
+          "unit_of_measure": "PCS",
+          "unit_price": 12.5,
+          "amount": 6250.0
+        },
+        {
+          "line_number": 2,
+          "description": "Hex Bolts M10x50 Grade 8.8",
+          "hs_code": "7318.15.20",
+          "quantity": 2000,
+          "unit_of_measure": "PCS",
+          "unit_price": 4.75,
+          "amount": 9500.0
+        }
+      ]
+    },
+    "tags": ["commercial_invoice", "full_extraction", "multiple_line_items", "cif_terms"]
+  },
+  {
+    "name": "Notice of Arrival - Free Days Extraction",
+    "input_text": "NOTICE OF ARRIVAL\nNOA Reference: NOA-2026-LAX-0042\nB/L No.: MAEU20260515001\nVessel: MAERSK SELETAR, Voyage: 624E\nPort: Los Angeles (USLAX)\nETA: June 10, 2026\n\nContainer: MSKU7654321 (40DV)\nSeal: SL-998877\nGross Weight: 18,500 kg\n\nFree Time: 14 Calendar Days\nFree Time Starts: June 11, 2026\nLast Free Day: June 24, 2026\nDemurrage Starts: June 25, 2026\nDemurrage Rate: $150/day (Days 1-5), $200/day (Days 6-10), $300/day (Days 11+)\n\nConsignee: Pacific Imports LLC, 1200 Harbor Blvd, Long Beach, CA 90802\nNotify: Pacific Customs Broker Inc., +1-562-555-0200",
+    "expected_output": {
+      "bl_number": "MAEU20260515001",
+      "container_number": "MSKU7654321",
+      "vessel_name": "MAERSK SELETAR",
+      "voyage_number": "624E",
+      "port_of_discharge": "USLAX",
+      "eta": "2026-06-10",
+      "gross_weight_kg": 18500,
+      "free_days": 14,
+      "last_free_day": "2026-06-24",
+      "consignee_name": "Pacific Imports LLC",
+      "notify_party": "Pacific Customs Broker Inc.",
+      "document_type": "notice_of_arrival",
+      "seal_number": "SL-998877"
+    },
+    "tags": ["notice_of_arrival", "free_days", "demurrage", "eta"]
+  },
+  {
+    "name": "Packing List - Weight and Package Extraction",
+    "input_text": "PACKING LIST\nPL-2026-0042 | May 15, 2026\nInvoice: INV-2026-0042 | B/L: MAEU20260515001\n\nExporter: Shanghai Widgets Co., Ltd, Shanghai, China\nConsignee: Pacific Imports LLC, Long Beach, CA 90802\n\nVessel: MAERSK SELETAR / 624E\nPOL: CNSHA, POD: USLAX\nContainer: MSKU7654321 (40DV) | Seal: SL-998877\n\nTotal Packages: 42 cartons\nGross Weight: 18,500.00 kg\nNet Weight: 17,200.00 kg\nVolume: 28.50 CBM\n\nCartons C001-C025: Ball Bearings 6205-2RS, HS 8482.10.50, 500 PCS, Net: 10,000 kg, Gross: 10,500 kg\nCartons C026-C042: Hex Bolts M10x50, HS 7318.15.20, 2000 PCS, Net: 7,200 kg, Gross: 8,000 kg",
+    "expected_output": {
+      "bl_number": "MAEU20260515001",
+      "container_number": "MSKU7654321",
+      "vessel_name": "MAERSK SELETAR",
+      "voyage_number": "624E",
+      "port_of_loading": "CNSHA",
+      "port_of_discharge": "USLAX",
+      "gross_weight_kg": 18500,
+      "net_weight_kg": 17200,
+      "package_count": 42,
+      "package_type": "cartons",
+      "seal_number": "SL-998877",
+      "supplier_name": "Shanghai Widgets Co., Ltd",
+      "consignee_name": "Pacific Imports LLC",
+      "document_type": "packing_list",
+      "line_items": [
+        {
+          "line_number": 1,
+          "description": "Ball Bearings 6205-2RS",
+          "hs_code": "8482.10.50",
+          "quantity": 500,
+          "unit_of_measure": "PCS"
+        },
+        {
+          "line_number": 2,
+          "description": "Hex Bolts M10x50",
+          "hs_code": "7318.15.20",
+          "quantity": 2000,
+          "unit_of_measure": "PCS"
+        }
+      ]
+    },
+    "tags": ["packing_list", "weight_extraction", "package_count", "container_details"]
+  }
+]

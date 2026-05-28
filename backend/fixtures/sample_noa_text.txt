@@ -1,0 +1,98 @@
+================================================================================
+                    NOTICE OF ARRIVAL (NOA)
+================================================================================
+
+NOA Reference:       NOA-2026-LAX-0042
+NOA Date:            June 5, 2026
+
+--------------------------------------------------------------------------------
+CARRIER / LINE:
+Maersk Line A/S
+Vessel:              MAERSK SELETAR
+Voyage:              624E
+Flag:                Denmark
+
+--------------------------------------------------------------------------------
+BILL OF LADING REFERENCE:
+B/L No.:             MAEU20260515001
+MBL No.:             MAEU2026MBL001
+
+--------------------------------------------------------------------------------
+VESSEL ARRIVAL DETAILS:
+Port of Discharge:   Los Angeles, CA (USLAX)
+Terminal:            APM Terminals, Pier 400
+Berth:               Berth 401
+Expected Arrival:    June 10, 2026, 06:00 AM (Local)
+Expected Berthing:   June 10, 2026, 08:00 AM (Local)
+
+--------------------------------------------------------------------------------
+CONSIGNEE:
+Pacific Imports LLC
+1200 Harbor Boulevard
+Long Beach, CA 90802
+Tel: +1-562-555-0142
+
+--------------------------------------------------------------------------------
+CONTAINER DETAILS:
+  Container No.:     MSKU7654321
+  Container Type:    40' Dry (40DV)
+  Seal No.:          SL-998877
+  Cargo Description: Ball Bearings & Hex Bolts (42 Cartons)
+  Gross Weight:      18,500 kg
+
+--------------------------------------------------------------------------------
+FREE TIME / DEMURRAGE & DETENTION:
+
+  Free Time Allowed:      14 Calendar Days
+  Free Time Starts:       June 11, 2026 (day after discharge)
+  Last Free Day:          June 24, 2026
+  Demurrage Starts:       June 25, 2026
+
+  Demurrage Rates (Days 1-5):    $150.00 / day / container
+  Demurrage Rates (Days 6-10):   $200.00 / day / container
+  Demurrage Rates (Days 11+):    $300.00 / day / container
+
+  Detention (after container pickup):
+    Free Days:                   5 Calendar Days
+    Detention Rate:              $75.00 / day / container (Days 1-5)
+                                 $125.00 / day / container (Days 6+)
+
+  Per Diem:                      $100.00 / day / container after day 10
+
+--------------------------------------------------------------------------------
+IMPORTANT DEADLINES:
+
+  Customs Entry Filing:           Due by June 25, 2026 (15 calendar days from ETA)
+  Cargo Must Be Removed By:       June 24, 2026 (to avoid demurrage)
+  Container Return Deadline:      June 29, 2026 (to avoid detention)
+
+--------------------------------------------------------------------------------
+DOCUMENTS REQUIRED FOR RELEASE:
+
+  [ ] Original Bill of Lading (or telex release confirmation)
+  [ ] Commercial Invoice
+  [ ] Packing List
+  [ ] CBP Entry Filing (Form 7501)
+  [ ] ISF Filing Confirmation (must be filed 24hrs before loading at origin)
+  [ ] Any applicable permits or licenses
+
+--------------------------------------------------------------------------------
+CONTACT INFORMATION:
+
+  Terminal Operations:   +1-310-732-6800
+  Maersk Customer Service: +1-800-460-6227
+  Pacific Customs Broker: +1-562-555-0200
+
+--------------------------------------------------------------------------------
+REMARKS:
+
+  - This Notice of Arrival is issued automatically by the carrier's system.
+  - Please contact your customs broker to ensure timely filing of entry.
+  - Failure to remove cargo within free time will result in demurrage charges.
+  - Container must be returned clean and undamaged to avoid additional charges.
+  - If telex release was requested at origin, please provide confirmation.
+
+================================================================================
+Issued by: Maersk Line A/S - Los Angeles Agency
+Date: June 5, 2026
+================================================================================

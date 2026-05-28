@@ -1,0 +1,88 @@
+================================================================================
+                          PACKING LIST
+================================================================================
+
+Packing List No.:   PL-2026-0042
+Date:               May 15, 2026
+Related Invoice:    INV-2026-0042
+Bill of Lading:     MAEU20260515001
+
+--------------------------------------------------------------------------------
+EXPORTER:
+Shanghai Widgets Co., Ltd
+No. 88 Huayuan Road, Pudong District
+Shanghai 200120, China
+
+--------------------------------------------------------------------------------
+CONSIGNEE:
+Pacific Imports LLC
+1200 Harbor Boulevard
+Long Beach, CA 90802, United States
+
+--------------------------------------------------------------------------------
+SHIPPING DETAILS:
+Vessel / Voyage:     MAERSK SELETAR / 624E
+Port of Loading:     Shanghai, China (CNSHA)
+Port of Discharge:   Los Angeles, CA (USLAX)
+Container No.:       MSKU7654321
+Container Type:      40' Dry Container (40DV)
+Seal No.:            SL-998877
+ETD:                 May 20, 2026
+ETA:                 June 10, 2026
+
+--------------------------------------------------------------------------------
+PACKAGE SUMMARY:
+
+  Total Packages:     42 cartons
+  Total Gross Weight: 18,500.00 kg
+  Total Net Weight:   17,200.00 kg
+  Total Volume:       28.50 CBM
+
+--------------------------------------------------------------------------------
+DETAILED PACKING LIST:
+
+ Carton Nos.    Description                          Qty    UoM   Net Wt (kg)   Gross Wt (kg)
+ ------------   -----------------------------------  -----  ----  -----------   -------------
+ C001 - C025    Precision Ball Bearings 6205-2RS      500   PCS     10,000.00       10,500.00
+                - 20 units per carton
+                - Each carton: 40cm x 30cm x 25cm
+                - Palletized: 5 pallets (5 cartons each)
+                - HS Code: 8482.10.50
+
+ C026 - C042    Hex Bolts M10x50 Grade 8.8           2000   PCS      7,200.00        8,000.00
+                - 120 units per carton
+                - Each carton: 50cm x 35cm x 30cm
+                - Palletized: 2 pallets
+                - HS Code: 7318.15.20
+
+--------------------------------------------------------------------------------
+CARTON MARKINGS:
+
+  Pacific Imports LLC
+  Long Beach, CA
+  PO# PI-2026-0042
+  Carton ___ of 42
+  Made in China
+
+--------------------------------------------------------------------------------
+LOADING PLAN:
+
+  Pallet 1-5:  Cartons C001-C025  (Ball Bearings)  - Front of container
+  Pallet 6-7:  Cartons C026-C042  (Hex Bolts)       - Rear of container
+
+  Total weight distribution:
+  - Front section: ~10,500 kg gross
+  - Rear section:  ~8,000 kg gross
+
+--------------------------------------------------------------------------------
+REMARKS:
+- All cartons are 5-ply corrugated, export-grade packaging.
+- Desiccant bags included in each carton.
+- Forklift loading required.
+- Do not stack more than 3 pallets high.
+
+================================================================================
+Prepared by: Wei Zhang, Logistics Coordinator
+Shanghai Widgets Co., Ltd
+Date: May 15, 2026
+================================================================================

@@ -1,0 +1,103 @@
+================================================================================
+                      BILL OF LADING
+                  (Original - Non-Negotiable Copy)
+================================================================================
+
+B/L No.:              MAEU20260515001
+MBL (Master B/L):     MAEU2026MBL001
+HBL (House B/L):      FWD2026HBL001
+B/L Type:             Straight (Non-Negotiable)
+B/L Date:             May 20, 2026
+Place of Issue:       Shanghai, China
+
+Carrier:              Maersk Line A/S
+Service:              TP12 - Trans Pacific Service
+
+--------------------------------------------------------------------------------
+SHIPPER:
+Shanghai Widgets Co., Ltd
+No. 88 Huayuan Road, Pudong District
+Shanghai 200120, China
+Contact: Mr. Wei Zhang
+Tel: +86-21-5888-1234
+
+--------------------------------------------------------------------------------
+CONSIGNEE:
+Pacific Imports LLC
+1200 Harbor Boulevard
+Long Beach, CA 90802, United States
+Tel: +1-562-555-0142
+
+--------------------------------------------------------------------------------
+NOTIFY PARTY:
+Pacific Customs Broker Inc.
+450 Pier J Street, Suite 200
+Long Beach, CA 90802
+Tel: +1-562-555-0200
+Email: docs@pacificcustoms.com
+
+--------------------------------------------------------------------------------
+VESSEL / VOYAGE:
+Vessel Name:          MAERSK SELETAR
+Voyage Number:        624E
+Flag:                 Denmark
+
+Port of Loading:      Shanghai, China (CNSHA)
+Port of Discharge:    Los Angeles, CA (USLAX)
+Place of Receipt:     Shanghai CY
+Place of Delivery:    Los Angeles CY
+
+--------------------------------------------------------------------------------
+CONTAINER / SEAL DETAILS:
+
+  Container No.     Seal No.       Type       Tare (kg)   Max Payload (kg)
+  ----------------  -------------  ---------  ---------   ----------------
+  MSKU7654321       SL-998877      40DV       3,750       26,700
+
+--------------------------------------------------------------------------------
+CARGO DESCRIPTION:
+
+  PKGS    Description of Goods                              Gross Weight    Measurement
+  ------  ------------------------------------------------  --------------  -----------
+  42      Precision Ball Bearings 6205-2RS                    10,500 kg       12.50 CBM
+          Cartons C001-C025
+          HS Code: 8482.10.50
+          Shipper's Load, Stow & Count
+
+  42      Hex Bolts M10x50 Grade 8.8                          8,000 kg        16.00 CBM
+          Cartons C026-C042
+          HS Code: 7318.15.20
+          Shipper's Load, Stow & Count
+
+  TOTAL:  42 Cartons                                          18,500 kg       28.50 CBM
+
+  SAY TOTAL: FORTY-TWO (42) CARTONS ONLY
+
+--------------------------------------------------------------------------------
+FREIGHT & CHARGES:
+  Freight:            Prepaid (CIF Terms)
+  Freight Amount:     Included in Invoice INV-2026-0042
+  Origin Charges:     Prepaid by Shipper
+  Destination Charges: Collect by Consignee
+
+--------------------------------------------------------------------------------
+ADDITIONAL CLAUSE:
+  "This bill of lading is issued in accordance with the carrier's standard
+  terms and conditions. The carrier's liability is limited as per the
+  Hague-Visby Rules. Cargo insurance is the responsibility of the shipper/consignee."
+
+  Shipper's Load, Stow and Count (SLAC)
+  Said to Contain (STC)
+
+--------------------------------------------------------------------------------
+NUMBER OF ORIGINAL B/Ls:   3 (Three)
+
+--------------------------------------------------------------------------------
+SIGNED:                     Shanghai, May 20, 2026
+                            For and on behalf of Maersk Line A/S
+
+                            __________________________
+                            Authorized Signature
+                            Maersk Line (Shanghai) Agency
+
+================================================================================
