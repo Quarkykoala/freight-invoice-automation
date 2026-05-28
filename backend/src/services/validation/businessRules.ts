@@ -40,6 +40,36 @@ export function validateBusinessRules(
     blocking_errors.push({ code: 'MISSING_INVOICE_CURRENCY', message: 'Invoice currency is required', severity: 'blocking', field: 'invoice_currency' });
   }
 
+  // Party fields (supplier, importer, consignee)
+  const partySev = config.missingPartySeverity ?? 'blocking';
+  for (const [field, label] of [
+    ['supplier_name', 'Supplier'],
+    ['importer_name', 'Importer'],
+    ['consignee_name', 'Consignee'],
+  ] as const) {
+    if (!data[field as keyof ShipmentData]) {
+      if (partySev === 'blocking') {
+        blocking_errors.push({ code: `MISSING_${field.toUpperCase()}`, message: `${label} name is required`, severity: 'blocking', field });
+      } else {
+        warnings.push({ code: `MISSING_${field.toUpperCase()}`, message: `${label} name is recommended`, severity: 'high', field });
+      }
+    }
+  }
+
+  // Cross-check: null critical fields must appear in missing_fields
+  const criticalFields = ['invoice_number', 'BL_number', 'container_numbers', 'invoice_total_value', 'invoice_currency', 'supplier_name', 'importer_name', 'consignee_name'];
+  const missingFromArray: string[] = [];
+  for (const field of criticalFields) {
+    const val = data[field as keyof ShipmentData];
+    const isMissing = val == null || (Array.isArray(val) && val.length === 0) || (typeof val === 'string' && val.trim() === '');
+    if (isMissing && !data.missing_fields.includes(field)) {
+      missingFromArray.push(field);
+    }
+  }
+  if (missingFromArray.length > 0) {
+    warnings.push({ code: 'MISSING_FIELDS_INCOMPLETE', message: `Null critical fields not listed in missing_fields: ${missingFromArray.join(', ')}`, severity: 'high', field: 'missing_fields' });
+  }
+
   // HS codes on line items
   const missingHsItems = data.line_items.filter(item => !item.HS_code);
   if (missingHsItems.length > 0) {
