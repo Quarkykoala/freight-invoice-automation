@@ -10,6 +10,7 @@ import shipmentsRouter from './routes/shipments';
 import exportRouter from './routes/export';
 import evaluationsRouter from './routes/evaluations';
 import settingsRouter from './routes/settings';
+import importsRouter from './routes/imports';
 
 const app = express();
 const env = getEnv();
@@ -32,6 +33,7 @@ app.use('/api/shipment-records', shipmentsRouter);
 app.use('/api/export', exportRouter);
 app.use('/api/evaluations', evaluationsRouter);
 app.use('/api/settings', settingsRouter);
+app.use('/api/imports', importsRouter);
 
 // Fallback JSON 404 handler for unmatched /api/* calls
 app.use('/api', (_req, res) => {

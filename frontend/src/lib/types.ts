@@ -221,4 +221,41 @@ export interface CorrectionPayload {
   shipment_record_id: string;
   corrected_data: Partial<ShipmentRecord>;
   correction_notes?: string;
+};
+
+// ─── Import Workflow MVP (minimal isolated client types) ────────────────
+export interface ImportLineItem {
+  invoiceNo?: string | null;
+  itemNo?: string | number | null;
+  productDescription?: string | null;
+  qty?: number | null;
+  qtyUnit?: string | null;
+  unitPrice?: number | null;
+  ritc?: string | null;
+  cth?: string | null;
+  countryOfOrigin?: string | null;
+  manufacturerName?: string | null;
+  item_description?: string | null;
+  HS_code?: string | null;
+  quantity?: number | null;
+  unit?: string | null;
+  unit_price?: number | null;
+  amount?: number | null;
+  currency?: string | null;
+  [key: string]: any;
 }
+
+export interface MatchCandidate {
+  master: Record<string, any>;
+  score: number;
+  reasons: string[];
+}
+
+export interface BatchMatchResult {
+  item: ImportLineItem;
+  candidates: MatchCandidate[];
+  confidence: 'high' | 'medium' | 'review';
+  reasons: string[];
+}
+
+export type ResolvedImportRow = Record<string, any>;

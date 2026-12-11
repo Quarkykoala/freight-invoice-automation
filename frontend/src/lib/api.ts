@@ -306,3 +306,131 @@ export async function getShipmentSummary(): Promise<ApiResponse<{ totalRuns: num
   const { data } = await apiClient.get<ApiResponse<{ totalRuns: number; totalTokens: number; totalCost: number }>>('/shipment-records/summary');
   return data;
 }
+
+// ─── Import Matching ─────────────────────────────────────────────────
+
+export interface ImportLineItem {
+  ritc?: string | null;
+  cth?: string | null;
+  item_description?: string | null;
+  qtyUnit?: string | null;
+  quantity?: number | null;
+  unit?: string | null;
+  partNo?: string | null;
+  model?: string | null;
+  countryOfOrigin?: string | null;
+  manufacturerName?: string | null;
+  manufacturerCountry?: string | null;
+  HS_code?: string | null;
+  tariff?: string | null;
+}
+
+export interface MasterRow extends Record<string, string | number | null> {}
+
+export interface MatchCandidate {
+  master: MasterRow;
+  score: number;
+  reasons: string[];
+}
+
+export interface BatchMatchResult {
+  item: ImportLineItem;
+  candidates: MatchCandidate[];
+  confidence: 'high' | 'medium' | 'review';
+  reasons: string[];
+}
+
+export interface ResolvedImportRow {
+  item_description: string;
+  hs_code: string;
+  quantity: number;
+  unit: string;
+  unit_price: number;
+  amount: number;
+  currency: string;
+  origin_country: string;
+  matched_from?: string;
+  [key: string]: unknown;
+}
+
+export interface ImportMatchData {
+  results: BatchMatchResult[];
+  matchedCount: number;
+}
+
+export async function importMatch(
+  currentItems: File | ImportLineItem[],
+  masterFile: File,
+  templateFile?: File,
+): Promise<ApiResponse<ImportMatchData>> {
+  const formData = new FormData();
+  if (currentItems instanceof File) {
+    formData.append('currentItems', currentItems);
+  } else {
+    formData.append('currentItems', JSON.stringify(currentItems));
+  }
+  formData.append('masterFile', masterFile);
+  if (templateFile) {
+    formData.append('templateFile', templateFile);
+  }
+  const { data } = await apiClient.post<ApiResponse<ImportMatchData>>('/imports/match', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+    timeout: 60000,
+  });
+  return data;
+}
+
+export async function importExport(
+  resolved: ResolvedImportRow[],
+): Promise<Blob> {
+  const { data } = await apiClient.post<Blob>('/imports/export', { resolved, outputType: 'buffer' }, {
+    responseType: 'blob',
+    timeout: 30000,
+  });
+  return data;
+}
+
+/**
+ * Run import matching with a flexible payload.
+ * Accepts a FormData (for file uploads from a form) or a plain object with
+ * current items and a base64-encoded master file.
+ */
+export async function runImportMatch(
+  payload: FormData | { currentItems: unknown[]; masterBase64?: string },
+): Promise<ApiResponse<ImportMatchData>> {
+  if (payload instanceof FormData) {
+    const { data } = await apiClient.post<ApiResponse<ImportMatchData>>('/imports/match', payload, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 60000,
+    });
+    return data;
+  }
+  const { data } = await apiClient.post<ApiResponse<ImportMatchData>>(
+    '/imports/match',
+    { currentItems: payload.currentItems, masterBase64: payload.masterBase64 },
+    { timeout: 60000 },
+  );
+  return data;
+}
+
+/**
+ * Export a resolved import template as an xlsx Blob.
+ * Pass optional template headers to control column order / included columns.
+ */
+export async function exportImportTemplate(
+  resolved: ResolvedImportRow[],
+  templateHeaders?: string[],
+): Promise<Blob> {
+  const body: { resolved: ResolvedImportRow[]; templateHeaders?: string[]; outputType: string } = {
+    resolved,
+    outputType: 'buffer',
+  };
+  if (templateHeaders) {
+    body.templateHeaders = templateHeaders;
+  }
+  const { data } = await apiClient.post<Blob>('/imports/export', body, {
+    responseType: 'blob',
+    timeout: 30000,
+  });
+  return data;
+}

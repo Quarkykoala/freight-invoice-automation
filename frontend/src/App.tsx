@@ -2,6 +2,7 @@ import { Routes, Route, NavLink, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   Upload,
+  FileInput,
   BarChart3,
   Settings,
   Menu,
@@ -15,11 +16,13 @@ import Review from './routes/Review';
 import Corrections from './routes/Corrections';
 import Checklist from './routes/Checklist';
 import Evaluations from './routes/Evaluations';
+import ImportWorkflow from './routes/ImportWorkflow';
 import SettingsPage from './routes/Settings';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/upload', label: 'Upload', icon: Upload },
+  { to: '/import', label: 'Import workflow MVP', icon: FileInput },
   { to: '/evaluations', label: 'Evaluations', icon: BarChart3 },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
@@ -129,6 +132,7 @@ export default function App() {
             <Route path="/checklist/:shipmentRecordId" element={<Checklist />} />
             <Route path="/evaluations" element={<Evaluations />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/import" element={<ImportWorkflow />} />
           </Routes>
         </main>
       </div>
